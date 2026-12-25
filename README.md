@@ -16,7 +16,11 @@ You need an agent that can run commands, such as Claude Code or Codex. Send it t
 
 > Open https://github.com/thdenglish/thd-photo-post-kit, read AGENTS.md and set it up. Then make a post from my photos. What I did: …
 
-It will ask for your company name and phone once.
+No forms to fill in: you get a finished post first. Then add your company name and phone, change the color, or ask for a video with music.
+
+**Colors:** navy, black, green, burgundy, graphite, beige, or the ones on your truck and business card. Just tell the agent.
+
+![Six color sets](examples/colors.jpg)
 
 **Next time you don't need the link.** Send the photos to the same agent and say what you did: "Hauled paper rolls, delivered. Make a post like last time." If the agent has forgotten, send the link again.
 
@@ -43,7 +47,7 @@ The result is in `out/hvac`. The file format is in [AGENTS.md](AGENTS.md).
 
 - The kit itself sends your photos nowhere. If you use an AI agent, the agent's own service sees what you give it.
 - The kit doesn't post for you. Check every picture and tap "Share" yourself.
-- The video has no music unless you want it. Your agent will ask, and can offer free tracks from Mixkit. Check the license: you are the one who publishes.
+- The video has no music unless you want it. Ask your agent: it can offer free tracks from Mixkit. Check the license: you are the one who publishes.
 - The photos in the samples are drawings.
 
 ## License

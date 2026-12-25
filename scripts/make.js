@@ -1,4 +1,5 @@
 // npm run post -- <name> [--video]  →  out/<name>/01.png …, caption.txt and, with --video, video.mp4
+// --colors=black tries another set from themes.json without changing brand.json.
 // <name> is a folder: posts/<name> (or examples/<name>) with post.json and the photos next to it.
 const fs = require('fs');
 const path = require('path');
@@ -13,10 +14,19 @@ const dir = fs.existsSync(path.join(mine, 'post.json')) ? mine : fs.existsSync(p
 const read = (file) => { try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) { return stop(`${path.relative(root, file)}: ${e.message}`); } };
 
 const own = path.join(root, 'brand.json');
-if (dir === mine && !fs.existsSync(own)) stop('No brand.json. Copy brand.example.json to brand.json and put your company and phone there.');
-const brand = read(dir === mine ? own : path.join(root, 'brand.example.json')), post = read(path.join(dir, 'post.json'));
-if (!brand.name) stop('brand.json: name is empty.');
-if (dir === mine && /\(000\)|Your Company/.test(`${brand.phone}${brand.name}`)) stop('brand.json still has the sample name or phone.');
+// No brand.json is fine: the post comes out without a name and a phone
+const brand = dir !== mine ? read(path.join(root, 'brand.example.json')) : fs.existsSync(own) ? read(own) : {}, post = read(path.join(dir, 'post.json'));
+if (dir === mine && /\(000\)|Your Company/.test(`${brand.phone}${brand.name}`)) stop('brand.json still has the sample name or phone. Put the real ones, or leave them empty.');
+
+// Colors: a name from themes.json, or your own background, text and accent
+const themes = read(path.join(root, 'themes.json')), flag = args.find((a) => a.startsWith('--colors='));
+const pick = flag ? flag.slice(9) : brand.colors ?? 'navy';
+if (typeof pick === 'string' && !Object.hasOwn(themes, pick)) stop(`Colors "${pick}": use ${Object.keys(themes).join(', ')}, or your own background, text and accent.`);
+brand.colors = typeof pick === 'string' ? themes[pick] : {...themes.navy, ...pick};
+for (const [k, v] of Object.entries(brand.colors)) if (!/^#[0-9a-f]{6}$/i.test(v)) stop(`Colors: ${k} must look like #0F2440.`);
+const light = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255).map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)).reduce((n, c, i) => n + c * [0.2126, 0.7152, 0.0722][i], 0);
+const contrast = (a, b) => { const [x, y] = [light(a), light(b)].sort((m, n) => n - m); return (x + 0.05) / (y + 0.05); };
+for (const k of ['text', 'accent']) if (contrast(brand.colors[k], brand.colors.background) < 4.5) stop(`Colors: ${k} is hard to read on this background. Make one lighter or darker.`);
 
 const NEED = {'before-after': ['before', 'after'], photo: ['photo'], photos: ['photos'], poster: ['lines'], dialog: ['lines'], text: ['title'], list: ['title', 'items'], number: ['big'], contact: []};
 const slides = post.slides;
@@ -26,6 +36,7 @@ slides.forEach((s, i) => {
   const bad = (m) => stop(`Slide ${i + 1}: ${m}`);
   if (!NEED[s.type]) bad(`unknown type "${s.type}". Use: ${Object.keys(NEED).join(', ')}`);
   for (const k of NEED[s.type]) if (!s[k]) bad(`"${k}" is missing`);
+  if (s.type === 'contact' && !brand.phone && !brand.url) bad('contact needs a phone or a url in brand.json. Add it, or leave this slide out');
   if (s.items && (!Array.isArray(s.items) || !s.items.length || s.items.length > 5)) bad('items: 1 to 5 lines');
   if (s.type === 'photos' && (!Array.isArray(s.photos) || s.photos.length < 2 || s.photos.length > 4)) bad('photos: 2 to 4 photos');
   if (s.type === 'poster' && (!Array.isArray(s.lines) || !s.lines.length || s.lines.length > 4)) bad('lines: 1 to 4 short lines');

@@ -12,10 +12,12 @@ canvas{width:100%;display:block;background:#0F2440;touch-action:manipulation}but
 <label>Company or name<input id="co" autocomplete="organization" placeholder="Your Company LLC"></label>
 <label>What you do and where<input id="wh" placeholder="Flatbed · California"></label>
 <label>Phone<input id="ph" type="tel" autocomplete="tel" placeholder="(000) 000-0000"></label>
+<label>Colors<select id="col"><option value="navy">Navy</option><option value="black">Black</option><option value="green">Green</option><option value="burgundy">Burgundy</option><option value="graphite">Graphite</option><option value="beige">Beige</option></select></label>
 <label>Caption<textarea id="cap" rows="5"></textarea></label><button class="s" id="copy" type="button">Copy caption</button></form>
 <div><canvas id="c" width="1080" height="1350" role="img" aria-label="Finished picture"></canvas><p class="h">Tap a photo to hide a license plate, an address or a face.</p>
 <button id="save" type="button">Save picture</button><button class="s" id="undo" type="button">Undo hiding</button><p class="h" id="msg" role="status"></p></div></main><p class="h" style="margin-top:32px">THD Photo Post Kit. THD stands for To Have Done. <a href="https://thdtoday.com" style="color:inherit">thdtoday.com</a></p>
 <script>
+const T={navy:{b:"#0F2440",t:"#FFFFFF",a:"#F2B632"},black:{b:"#111111",t:"#FFFFFF",a:"#FFC531"},green:{b:"#12382B",t:"#FFFFFF",a:"#F2C14E"},burgundy:{b:"#541525",t:"#FFFFFF",a:"#F3C98B"},graphite:{b:"#30363D",t:"#FFFFFF",a:"#FFB454"},beige:{b:"#EFE6D6",t:"#2B2420",a:"#8A3314"}};
 const J=[["Hauled a load",["Strapped right.","Delivered clean."],["Picked up","Delivered"],"Picked up, strapped down, and delivered."],
 ["Replaced an AC or furnace",["Old unit out.","New unit in."],["Before","After"],"The old unit is out and the new one is in."],
 ["Repaired",["Fixed.","Cleaned up. Done."],["Before","After"],"Repaired, checked, and cleaned up.\nSee the difference for yourself."],
@@ -25,15 +27,15 @@ const $=i=>document.getElementById(i),c=$('c'),x=c.getContext('2d'),im=[null,nul
 J.forEach((j,i)=>$('job').add(new Option(j[0],i)));
 const cap=()=>{$('cap').value=J[$('job').value][3]+"\n\n"+($('ph').value?"Call or text "+$('ph').value+".":"Call or text for a quote.")};
 function fit(t,s,w){do{x.font="800 "+s+"px Inter8,Arial";s-=2}while(x.measureText(t).width>w&&s>18);return t}
-function draw(){const j=J[$('job').value];x.fillStyle="#0F2440";x.fillRect(0,0,1080,1350);x.textBaseline="alphabetic";x.textAlign="left";x.fillStyle="#fff";
+function draw(){const j=J[$('job').value],C=T[$('col').value];x.fillStyle=C.b;x.fillRect(0,0,1080,1350);x.textBaseline="alphabetic";x.textAlign="left";x.fillStyle=C.t;
 j[1].forEach((t,i)=>x.fillText(fit(t,84,960),60,130+i*84));
 F.forEach(([a,b,w,h],i)=>{const m=im[i];if(m){const k=Math.max(w/m.width,h/m.height),sw=w/k,sh=h/k;x.drawImage(m,(m.width-sw)/2,(m.height-sh)/2,sw,sh,a,b,w,h)}else{x.fillStyle="#DCE4EE";x.fillRect(a,b,w,h);x.fillStyle="#0F2440";x.textAlign="center";x.font="600 36px system-ui,Arial";x.fillText(i?"Photo after":"Photo before",540,b+h/2+12);x.textAlign="left"}
-hide.filter(q=>q.f==i).forEach(q=>{x.save();x.beginPath();x.rect(a,b,w,h);x.clip();x.fillStyle="#0F2440";x.fillRect(q.x-80,q.y-36,160,72);x.restore()});
-x.font="800 34px Inter8,Arial";const tw=x.measureText(j[2][i]).width;x.fillStyle="#0F2440";x.fillRect(a-1,b-1,tw+26,66);x.fillStyle="#fff";x.fillText(j[2][i],a,b+45)});
-x.fillStyle="#fff";x.fillText(fit($('co').value||"Your Company LLC",38,540),60,1253);x.fillText(fit($('wh').value||"What you do · City",38,540),60,1301);
-x.textAlign="right";x.fillStyle="#F2B632";x.fillText(fit("Call or text",38,380),1020,1253);x.fillText(fit($('ph').value||"(000) 000-0000",38,380),1020,1301)}
+hide.filter(q=>q.f==i).forEach(q=>{x.save();x.beginPath();x.rect(a,b,w,h);x.clip();x.fillStyle=C.b;x.fillRect(q.x-80,q.y-36,160,72);x.restore()});
+x.font="800 34px Inter8,Arial";const tw=x.measureText(j[2][i]).width;x.fillStyle=C.b;x.fillRect(a-1,b-1,tw+26,66);x.fillStyle=C.t;x.fillText(j[2][i],a,b+45)});
+x.fillStyle=C.t;x.fillText(fit($('co').value||"Your Company LLC",38,540),60,1253);x.fillText(fit($('wh').value||"What you do · City",38,540),60,1301);
+x.textAlign="right";x.fillStyle=C.a;x.fillText(fit("Call or text",38,380),1020,1253);x.fillText(fit($('ph').value||"(000) 000-0000",38,380),1020,1301)}
 [0,1].forEach(i=>$('p'+i).onchange=async e=>{const f=e.target.files[0];if(!f)return;try{im[i]=await createImageBitmap(f,{imageOrientation:"from-image"});hide=hide.filter(q=>q.f!=i);$('msg').textContent=""}catch{$('msg').textContent="This photo did not open. Try a JPG or a screenshot of it."}draw()});
-['co','wh','ph'].forEach(i=>$(i).oninput=()=>{if(i=='ph')cap();draw()});$('job').onchange=()=>{cap();draw()};
+['co','wh','ph'].forEach(i=>$(i).oninput=()=>{if(i=='ph')cap();draw()});$('job').onchange=()=>{cap();draw()};$('col').onchange=draw;
 c.onclick=e=>{const r=c.getBoundingClientRect(),q={x:(e.clientX-r.left)*1080/r.width,y:(e.clientY-r.top)*1350/r.height};q.f=F.findIndex(([a,b,w,h])=>q.x>a&&q.x<a+w&&q.y>b&&q.y<b+h);if(q.f>-1&&im[q.f]){hide.push(q);draw()}};
 $('undo').onclick=()=>{hide.pop();draw()};
 $('save').onclick=()=>{if(!im[0]||!im[1]){$('msg').textContent="Add both photos.";return}c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download="before-after.jpg";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);$('msg').textContent="Done. The picture is in your downloads."},"image/jpeg",.92)};

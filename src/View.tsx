@@ -24,7 +24,7 @@ export const View: React.FC<{slide: Slide; brand: Brand; height: number; t: numb
   const tall = H > 1500, still = !Number.isFinite(t);
   const bg = brand.colors?.background ?? '#0F2440', ink = brand.colors?.text ?? '#FFFFFF', accent = brand.colors?.accent ?? '#F2B632';
   // In a vertical video the top and bottom are covered by the app's own buttons
-  const TOP = tall ? 220 : 60, END = H - (tall ? 380 : 56), FOOT = 104;
+  const TOP = tall ? 220 : 60, END = H - (tall ? 380 : 56), FOOT = brand.name || brand.what || brand.phone ? 104 : 0;
   const go = (from: number, to = from + 0.6) => (still ? 1 : interpolate(t, [from, to], [0, 1], ease));
   const zoom = still ? 1 : interpolate(t, [0, seconds], [1, 1.05]);
 
@@ -40,11 +40,11 @@ export const View: React.FC<{slide: Slide; brand: Brand; height: number; t: numb
 
   const call = brand.call ?? 'Call or text';
   const foot = () => {
-    if (s.type === 'contact') return null;
+    if (s.type === 'contact' || !FOOT) return null;
     const y = END - FOOT, right = brand.phone ? [call, brand.phone] : [];
     return (
       <>
-        {words(brand.name, y, {max: 38, min: 22, height: 52, rows: 1, weight: 800, width: 520}).node}
+        {brand.name ? words(brand.name, y, {max: 38, min: 22, height: 52, rows: 1, weight: 800, width: 520}).node : null}
         {brand.what ? words(brand.what, y + 52, {max: 34, min: 20, height: 52, rows: 1, weight: 500, width: 520}).node : null}
         <div style={{position: 'absolute', right: X, top: y, textAlign: 'right', fontSize: 36, lineHeight: '52px', fontWeight: 800}}>{right.map((r, i) => <div key={i} style={{color: accent}}>{r}</div>)}</div>
       </>
@@ -156,7 +156,7 @@ export const View: React.FC<{slide: Slide; brand: Brand; height: number; t: numb
         const rows = [brand.phone && `${call}\n${brand.phone}`, brand.url].filter(Boolean) as string[];
         const phone = rows.length ? words(rows.join('\n'), END - 470, {max: 78, min: 36, height: 300, rows: rows.join('\n').split('\n').length, weight: 800, line: 1.2, color: accent, at: 0.5}) : null;
         if (phone && text.end > END - 480) throw new Error('too much text above the phone number, make it shorter');
-        return <>{head.node}{s.text ? text.node : null}{phone?.node}{words(brand.name, END - 120, {max: 46, min: 26, rows: 1, height: 62, weight: 800, at: 0.6}).node}{brand.what ? words(brand.what, END - 60, {max: 38, min: 24, rows: 1, height: 52, at: 0.6}).node : null}</>;
+        return <>{head.node}{s.text ? text.node : null}{phone?.node}{brand.name ? words(brand.name, END - 120, {max: 46, min: 26, rows: 1, height: 62, weight: 800, at: 0.6}).node : null}{brand.what ? words(brand.what, END - 60, {max: 38, min: 24, rows: 1, height: 52, at: 0.6}).node : null}</>;
       }
     }
   };

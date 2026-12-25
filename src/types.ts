@@ -11,7 +11,7 @@ export type Slide =
   | {type: 'list'; title: string; items: string[]}
   | {type: 'number'; big: string; title?: string; text?: string; background?: Photo}
   | {type: 'contact'; title?: string; text?: string; background?: Photo};
-export type Brand = {name: string; what?: string; phone?: string; call?: string; url?: string; colors?: {background?: string; text?: string; accent?: string}};
+export type Brand = {name?: string; what?: string; phone?: string; call?: string; url?: string; /** make.js turns a name from themes.json into these three colors */ colors?: {background?: string; text?: string; accent?: string}};
 /** Music for the video: a file in the post folder. start: second to begin from. volume: 0 to 1. */
 export type Music = {file: string; start?: number; volume?: number};
 export type Props = {brand: Brand; slides: Slide[]; music?: Music; sounds?: boolean};

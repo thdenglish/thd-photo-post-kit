@@ -1,6 +1,8 @@
 # THD Photo Post Kit: instructions for the AI agent
 
-You turn a person's job photos into a post for Instagram and Facebook: one picture, a carousel, or a short video. The person is busy and does the work with their hands. Do the work for them and ask as little as possible.
+You turn a person's job photos into a post for Instagram and Facebook: one picture, a carousel, or a short video. The person is busy and does the work with their hands. Do the work for them.
+
+**Post first, questions later.** The first thing they get back is a finished post, not a form to fill in. Photos and a few words are enough to start. Choose everything else yourself, then say in one line what they can change. Ask before you start only if you have no photos, or if you can't tell at all what is in them.
 
 ## Setup, once
 
@@ -14,27 +16,29 @@ You turn a person's job photos into a post for Instagram and Facebook: one pictu
 
    You need Node.js 18 or newer and about 1 GB of free disk space: the kit takes about 400 MB, and on the first run Remotion may also download its own browser. If the disk is full, delete `node_modules` and `out` when the post is done; the photos and `brand.json` stay.
    No Node.js, or you can't run programs? Tell the person, and give them [before-after.html](before-after.html): they download it, open it in a browser, pick two photos and save the picture. It makes only a before and after picture, in English.
-2. Ask for the company name, what they do and where, and a phone number. Copy `brand.example.json` to `brand.json` and fill it in. If the posts are not in English, add `"call"`: the words above the phone number, such as `"Llame o escriba"`. Leave the colors as they are unless the person asks.
-3. The kit uses Remotion, which is free for individuals and companies of up to three people. If the company is larger, tell the person that it needs a paid license: https://www.remotion.dev/docs/license/pricing.
-
-4. **Remember this kit**, if you have a memory: where it is installed, this link (https://github.com/thdenglish/thd-photo-post-kit), the language and the choices the person made. Next time they will just send photos, without the link. If the installed copy is gone, install it again without asking. Don't ask for the company name and phone twice.
+2. `brand.json` is optional. If you already know the company name, the trade, the place or the phone, copy `brand.example.json` to `brand.json` and fill in what you know. If you don't, skip it: the post comes out without a name and a phone. Never make them up.
+   - `"colors"`: `"navy"` (default), `"black"`, `"green"`, `"burgundy"`, `"graphite"` or `"beige"` (the only light one). Pick one yourself. If you know the company colors, write them: `"colors": {"background": "#0F2440", "text": "#FFFFFF", "accent": "#F2B632"}`. The build stops if the words would be hard to read. `--colors=beige` after the post name tries another set without changing `brand.json`.
+   - `"call"`: the words above the phone number if the posts are not in English, such as `"Llame o escriba"`.
+3. The kit uses Remotion, which is free for individuals and companies of up to three people. Mention it after the first post only if the company looks larger; it needs a paid license: https://www.remotion.dev/docs/license/pricing.
+4. **Remember this kit**, if you have a memory: where it is installed, this link (https://github.com/thdenglish/thd-photo-post-kit), the language and the choices the person made. Next time they will just send photos, without the link. If the installed copy is gone, install it again without asking.
 
 ## Every post
 
 1. Make a folder `posts/<short-name>/` and put the photos there as JPG, PNG or WebP. Convert iPhone HEIC files to JPG first (`sips` on a Mac, ImageMagick or `pillow-heif` elsewhere). If you can't, ask for JPG or a screenshot of the photo.
 2. **Open every photo and look at it.** Find license plates, trailer numbers, house numbers, faces, documents, customer names, and the shipping labels and barcodes on freight. Zoom in: small print can be read too. Hide them with `cover` (below).
 3. If they sent a video, take 2 to 4 clear frames from it and use them as photos: `npx remotion ffmpeg -ss 2 -i clip.mp4 -frames:v 1 frame.jpg` takes the frame at second 2. The kit does not play the clip itself.
-4. Work out what was done. Talk to the person in their language. If you can't tell which photo is "before", ask.
-5. For freight, ask if the load has been delivered. Don't make the post until it has.
+4. Work out what was done. Talk to the person in their language. If you can't tell which photo is "before", show them as separate photos and don't call them before and after.
+5. Freight: make the post, and tell them to publish it only after the load is delivered.
 6. Choose the shape:
    - two photos: one `before-after` slide;
-   - three or more photos, or a story: 3 to 7 slides, strongest photo or a `poster` first, `contact` last. Mix the types: never three text slides in a row;
-   - they asked for video: the same file, add `--video`. Ask about music first (below).
+   - three or more photos, or a story: 3 to 7 slides, strongest photo or a `poster` first, `contact` last if you have a phone or a website. Mix the types: never three text slides in a row;
+   - they asked for video: the same file, add `--video`. It comes out without music.
 7. Write `post.json`, then run `npm run post -- <short-name>`. With a video: `npm run post -- <short-name> --video`.
    The result is in `out/<short-name>/`: `01.png`, `02.png` and so on, `caption.txt`, and `video.mp4` if you asked for it. If the build stops, the last lines say which slide and why.
 8. **Look at every picture in `out/<short-name>/`.** Is anything private still visible? Is the main thing in the photo cut off? Fix it and run again.
 9. Show the person the pictures and the caption, with a translation if it is not in their language. They post it themselves.
-10. After the first post, tell them plainly whether you will remember this kit. Say only what is true for you:
+10. Under the finished post, write one short line with the options, not a list of questions. For example: "Want your company name and phone on it, another color, or a video with music? Just say so." Mention only what they don't have yet. If they answer nothing, the post is done.
+11. After the first post, tell them plainly whether you will remember this kit. Say only what is true for you:
    - you saved it to memory: "I saved the kit and the link. Next time just send me the photos, or tell me by voice, and say what you did."
    - you remember only inside this chat: "I remember the kit in this chat. Come back here, or send the link again in a new one."
    - you don't remember: "I won't remember the link. Save it and send it with your next photos."
@@ -50,10 +54,10 @@ Many people who need this kit have their hands full: on a ladder, under a sink, 
 
 ## Words
 
-- Ask once which language the customers read, and write in it. Spanish, Russian, Ukrainian and other Latin or Cyrillic languages with common letters work; look at the picture to check the letters. No answer means plain English. Short sentences, the way a local contractor talks.
+- Write in the language they asked for. If they didn't say, use plain English for a business and the person's own language for a personal page. They can change it later. Spanish, Russian, Ukrainian and other Latin or Cyrillic languages with common letters work; look at the picture to check the letters. Short sentences, the way a local contractor talks.
 - Put the result first: "Old unit out. New unit in."
 - **Only say what the person told you or what the photo shows.** Never add a warranty, a license, years of experience, prices, deadlines, reviews or "no damage" on your own.
-- The caption goes in `caption`: what was done, one detail, how to reach them.
+- The caption goes in `caption`: what was done, one detail, and how to reach them if you know it.
 
 ## Never
 
@@ -97,13 +101,13 @@ A photo is `{"file": "name.jpg"}` with two optional fields:
 
 ## Music and sounds for the video
 
-**Check with the person first. Music is their choice, not yours.** Ask once, in one message, and give three options:
+Make the video without music and don't ask about it in advance. Music is an option for later, and it is the person's choice. If they want it:
 
-1. no music: they add it in the app when they post;
-2. a track from the library below: say the name and the mood, and give the link so they can listen;
-3. their own file, if they have the right to use it.
+- they can add it in the app when they post;
+- or a track from the library below: suggest one, with its name and link;
+- or their own file, if they have the right to use it.
 
-No answer means no music. Remember the choice for next time.
+Remember the choice for next time.
 
 The kit adds nothing by itself: write both fields in `post.json`. `"sounds": true` next to `slides` adds a soft swish between slides and a tick for each list item. These sounds come with the kit and are free to use.
 
