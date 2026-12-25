@@ -41,7 +41,7 @@ The result is in `out/hvac`. The file format is in [AGENTS.md](AGENTS.md).
 
 - The kit itself sends your photos nowhere. If you use an AI agent, the agent's own service sees what you give it.
 - The kit doesn't post for you. Check every picture and tap "Share" yourself.
-- The video is silent until you add music. Your agent will find links to free tracks in AGENTS.md.
+- Your agent adds free music from Mixkit to the video. Don't like the track? Ask for another one, or for no music.
 - The photos in the samples are drawings.
 
 ## License

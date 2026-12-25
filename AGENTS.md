@@ -29,7 +29,7 @@ You turn a person's job photos into a post for Instagram and Facebook: one pictu
 6. Choose the shape:
    - two photos: one `before-after` slide;
    - three or more photos, or a story: 3 to 7 slides, strongest photo or a `poster` first, `contact` last. Mix the types: never three text slides in a row;
-   - they asked for video: the same file, add `--video`. Offer music (below).
+   - they asked for video: the same file, add `--video`, with music and sounds (below).
 7. Write `post.json`, then run `npm run post -- <short-name>`. With a video: `npm run post -- <short-name> --video`.
    The result is in `out/<short-name>/`: `01.png`, `02.png` and so on, `caption.txt`, and `video.mp4` if you asked for it. If the build stops, the last lines say which slide and why.
 8. **Look at every picture in `out/<short-name>/`.** Is anything private still visible? Is the main thing in the photo cut off? Fix it and run again.
@@ -85,11 +85,13 @@ A photo is `{"file": "name.jpg"}` with two optional fields:
 
 ## Music and sounds for the video
 
-The video is silent by default. `"sounds": true` next to `slides` adds a soft swish between slides and a tick for each list item. These sounds come with the kit and are free to use.
+**Make the video with music, don't leave it silent.** Pick the track from the table that fits the job, tell the person its name, and offer to change or remove it. These tracks are allowed in social media posts and online ads, so there is no need to play it safe. Leave the video silent only if the person asks for that or you can't download the track.
+
+The kit adds nothing by itself: write both fields in `post.json`. `"sounds": true` next to `slides` adds a soft swish between slides and a tick for each list item. These sounds come with the kit and are free to use.
 
 To add music, put an audio file in the post folder, next to `post.json` and the photos (`posts/<short-name>/song.mp3`), and write `"music": {"file": "song.mp3", "start": 12, "volume": 0.6}` next to `slides`. It fades out at the end by itself.
 
-Mixkit has free tracks that may be used in social media posts and online ads without credit. Read the [license](https://mixkit.co/license/) before you use one: it does not allow TV, radio, games, or passing the file on by itself. That is why there is no music in this repository. Download the track for the person, straight from Mixkit. If you can't reach it, give them the link, or leave the video silent and let them add music in the app:
+Mixkit has free tracks that may be used in social media posts and online ads without credit. Read the [license](https://mixkit.co/license/) before you use one: it does not allow TV, radio, games, or passing the file on by itself. That is why there is no music in this repository. Download the track for the person, straight from Mixkit. If you can't reach it, say so, give them the link, and let them add music in the app:
 
 | Track | Mood | File | `start` |
 |---|---|---|---|
