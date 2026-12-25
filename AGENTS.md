@@ -34,7 +34,10 @@ You turn a person's job photos into a post for Instagram and Facebook: one pictu
    The result is in `out/<short-name>/`: `01.png`, `02.png` and so on, `caption.txt`, and `video.mp4` if you asked for it. If the build stops, the last lines say which slide and why.
 8. **Look at every picture in `out/<short-name>/`.** Is anything private still visible? Is the main thing in the photo cut off? Fix it and run again.
 9. Show the person the pictures and the caption, with a translation if it is not in their language. They post it themselves.
-10. After the first post, tell them in one line: "Next time just send me the photos and say what you did." If you can't remember things between chats, say so and ask them to keep the link.
+10. After the first post, tell them plainly whether you will remember this kit. Say only what is true for you:
+   - you saved it to memory: "I saved the kit and the link. Next time just send me the photos, or tell me by voice, and say what you did."
+   - you remember only inside this chat: "I remember the kit in this chat. Come back here, or send the link again in a new one."
+   - you don't remember: "I won't remember the link. Save it and send it with your next photos."
 
 ## Words
 
