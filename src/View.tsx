@@ -124,8 +124,13 @@ export const View: React.FC<{slide: Slide; brand: Brand; height: number; t: numb
         );
       }
       case 'text': {
-        const head = title(s.title, TOP + 60, {max: 120, rows: 4, height: 560});
-        return <>{head.node}{s.text ? words(s.text, head.end + 40, {max: 56, min: 38, height: room - head.end - 40, at: 0.4}).node : null}</>;
+        const at = (y: number) => {
+          const head = title(s.title, y, {max: 120, rows: 4, height: 560});
+          return {head, text: s.text ? words(s.text, head.end + 40, {max: tall ? 64 : 56, min: 38, height: room - TOP - 60 - (head.end - y) - 40, at: 0.4}) : null};
+        };
+        // A tall video would leave half of the screen empty, so there the words stand in the middle
+        const first = at(TOP + 60), end = (first.text ?? first.head).end, {head, text} = tall ? at(TOP + 60 + Math.max(0, (room - end) / 2 - 30)) : first;
+        return <>{head.node}{text?.node}</>;
       }
       case 'list': {
         const head = title(s.title, TOP + 30), step = Math.min(230, (room - head.end - 40) / s.items.length);
@@ -146,7 +151,7 @@ export const View: React.FC<{slide: Slide; brand: Brand; height: number; t: numb
         );
       }
       case 'number': {
-        const big = words(s.big, TOP + 40, {max: 420, min: 140, rows: 1, height: 480, weight: 800, line: 1.1, color: accent});
+        const top = TOP + (tall ? 200 : 40), big = words(s.big, top, {max: 420, min: 140, rows: 1, height: 480, weight: 800, line: 1.1, color: accent});
         const head = s.title ? title(s.title, big.end + 10, {max: 88, at: 0.3}) : big;
         return <>{big.node}{s.title ? head.node : null}{s.text ? words(s.text, head.end + 28, {max: 52, min: 36, height: room - head.end - 28, at: 0.5}).node : null}</>;
       }
