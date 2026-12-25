@@ -20,7 +20,7 @@ You turn a person's job photos into a post for Instagram and Facebook: one pictu
 ## Every post
 
 1. Make a folder `posts/<short-name>/` and put the photos there as JPG, PNG or WebP. Convert iPhone HEIC files to JPG first (`sips` on a Mac, ImageMagick or `pillow-heif` elsewhere). If you can't, ask for JPG or a screenshot of the photo.
-2. **Open every photo and look at it.** Find license plates, house numbers, faces, documents and customer names. Hide them with `cover` (below).
+2. **Open every photo and look at it.** Find license plates, trailer numbers, house numbers, faces, documents, customer names, and the shipping labels and barcodes on freight. Zoom in: small print can be read too. Hide them with `cover` (below).
 3. Work out what was done. Talk to the person in their language. If you can't tell which photo is "before", ask.
 4. For freight, ask if the load has been delivered. Don't make the post until it has.
 5. Choose the shape:
