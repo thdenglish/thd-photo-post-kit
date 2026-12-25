@@ -69,7 +69,7 @@ const pw = '/opt/pw-browsers', found = fs.existsSync(pw) && fs.readdirSync(pw).f
 const browser = process.env.BROWSER || (found ? path.join(pw, found, 'chrome-headless-shell-linux64/chrome-headless-shell') : '');
 const run = (...a) => {
   const r = spawnSync(process.execPath, [path.join(root, 'node_modules/@remotion/cli/remotion-cli.js'), 'render', 'src/index.tsx', ...a, `--props=${props}`, `--public-dir=${dir}`, '--log=error', '--bundle-cache=false', ...(browser && fs.existsSync(browser) ? [`--browser-executable=${browser}`] : [])], {cwd: root, stdio: ['ignore', 'ignore', 'inherit']});
-  if (r.status !== 0) stop('Did not work. The reason is above.');
+  if (r.status !== 0) stop('Did not work. The reason is above. If it is about the browser: BROWSER=/path/to/chrome-headless-shell npm run post -- ' + name);
 };
 if (!fs.existsSync(path.join(root, 'node_modules/@remotion/cli'))) stop('Run npm ci --omit=dev first.');
 run('Slides', out, '--sequence', '--image-format=png', '--image-sequence-pattern=s-[frame].[ext]');
