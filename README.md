@@ -12,7 +12,7 @@ For people who work with their hands: HVAC, repair, painting, hauling, cleaning.
 
 You need an agent that can run commands, such as Claude Code or Codex. Send it this:
 
-> Open https://github.com/thdenglish/photo-post-kit, read AGENTS.md and set it up. Then make a post from my photos. What I did: …
+> Open https://github.com/thdenglish/thd-photo-post-kit, read AGENTS.md and set it up. Then make a post from my photos. What I did: …
 
 It will ask for your company name and phone once.
 
