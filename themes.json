@@ -1,0 +1,8 @@
+{
+  "navy": {"background": "#0F2440", "text": "#FFFFFF", "accent": "#F2B632"},
+  "black": {"background": "#111111", "text": "#FFFFFF", "accent": "#FFC531"},
+  "green": {"background": "#12382B", "text": "#FFFFFF", "accent": "#F2C14E"},
+  "burgundy": {"background": "#541525", "text": "#FFFFFF", "accent": "#F3C98B"},
+  "graphite": {"background": "#30363D", "text": "#FFFFFF", "accent": "#FFB454"},
+  "beige": {"background": "#EFE6D6", "text": "#2B2420", "accent": "#8A3314"}
+}
