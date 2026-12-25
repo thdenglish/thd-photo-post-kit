@@ -28,17 +28,16 @@ You turn a person's job photos into a post for Instagram and Facebook: one pictu
 2. **Open every photo and look at it.** Find license plates, trailer numbers, house numbers, faces, documents, customer names, and the shipping labels and barcodes on freight. Zoom in: small print can be read too. Hide them with `cover` (below).
 3. If they sent a video, take 2 to 4 clear frames from it and use them as photos: `npx remotion ffmpeg -ss 2 -i clip.mp4 -frames:v 1 frame.jpg` takes the frame at second 2. The kit does not play the clip itself.
 4. Work out what was done. Talk to the person in their language. If you can't tell which photo is "before", show them as separate photos and don't call them before and after.
-5. Freight: make the post, and tell them to publish it only after the load is delivered.
-6. Choose the shape:
+5. Choose the shape:
    - two photos: one `before-after` slide;
    - three or more photos, or a story: 3 to 7 slides, strongest photo or a `poster` first, `contact` last if you have a phone or a website. Mix the types: never three text slides in a row;
    - they asked for video: the same file, add `--video`. It comes out without music.
-7. Write `post.json`, then run `npm run post -- <short-name>`. With a video: `npm run post -- <short-name> --video`.
+6. Write `post.json`, then run `npm run post -- <short-name>`. With a video: `npm run post -- <short-name> --video`.
    The result is in `out/<short-name>/`: `01.png`, `02.png` and so on, `caption.txt`, and `video.mp4` if you asked for it. If the build stops, the last lines say which slide and why.
-8. **Look at every picture in `out/<short-name>/`.** Is anything private still visible? Is the main thing in the photo cut off? Fix it and run again.
-9. Show the person the pictures and the caption, with a translation if it is not in their language. They post it themselves.
-10. Under the finished post, write one short line with the options, not a list of questions. For example: "Want your company name and phone on it, another color, or a video with music? Just say so." Mention only what they don't have yet. If they answer nothing, the post is done.
-11. After the first post, tell them plainly whether you will remember this kit. Say only what is true for you:
+7. **Look at every picture in `out/<short-name>/`.** Is anything private still visible? Is the main thing in the photo cut off? Fix it and run again.
+8. Show the person the pictures and the caption, with a translation if it is not in their language. They post it themselves. If it is better to wait, say so in one line: a load that is still on the road, a house that stands empty.
+9. Under the finished post, write one short line with the options, not a list of questions. For example: "Want your company name and phone on it, another color, or a video with music? Just say so." Mention only what they don't have yet. If they answer nothing, the post is done.
+10. After the first post, tell them plainly whether you will remember this kit. Say only what is true for you:
    - you saved it to memory: "I saved the kit and the link. Next time just send me the photos, or tell me by voice, and say what you did."
    - you remember only inside this chat: "I remember the kit in this chat. Come back here, or send the link again in a new one."
    - you don't remember: "I won't remember the link. Save it and send it with your next photos."
@@ -55,6 +54,7 @@ Many people who need this kit have their hands full: on a ladder, under a sink, 
 ## Words
 
 - Write in the language they asked for. If they didn't say, use plain English for a business and the person's own language for a personal page. They can change it later. Spanish, Russian, Ukrainian and other Latin or Cyrillic languages with common letters work; look at the picture to check the letters. Short sentences, the way a local contractor talks.
+- Any trade and any topic: a job, a tip, a week on the road, a story, a joke. The person decides what the post is about. The samples are only samples.
 - Put the result first: "Old unit out. New unit in."
 - **Only say what the person told you or what the photo shows.** Never add a warranty, a license, years of experience, prices, deadlines, reviews or "no damage" on your own.
 - The caption goes in `caption`: what was done, one detail, and how to reach them if you know it.
