@@ -8,6 +8,8 @@
 
 For people who work with their hands: HVAC, repair, painting, hauling, cleaning. Give your agent the photos and one sentence about the job, in any language. You get a picture, a carousel or a short video, plus a caption. The post can be in English, Spanish, Russian and many other languages.
 
+**Your real photos, not generated ones.** Nothing is drawn by AI. Your agent reads the instructions, looks at your photos and writes the words; ordinary code puts the slides together. So there is no paying for image generation, and the colors and fonts are the same every time.
+
 ## With an AI agent
 
 You need an agent that can run commands, such as Claude Code or Codex. Send it this:
