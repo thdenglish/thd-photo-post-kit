@@ -16,6 +16,8 @@ You need an agent that can run commands, such as Claude Code or Codex. Send it t
 
 It will ask for your company name and phone once.
 
+**Next time you don't need the link.** Send the photos to the same agent and say what you did: "Hauled paper rolls, delivered. Make a post like last time." If the agent has forgotten, send the link again.
+
 ## Without an agent
 
 Download [before-after.html](before-after.html) and open it in a browser. Pick two photos, choose the job, save the picture. Your photos stay on your device. This page writes in English only.
