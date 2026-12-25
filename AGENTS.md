@@ -71,10 +71,9 @@ Many people who need this kit have their hands full: on a ladder, under a sink, 
 {
   "slides": [
     {"type": "photo", "photo": {"file": "new.jpg"}, "title": "Old unit out. New unit in.", "text": "The old one was leaking."},
-    {"type": "before-after", "before": {"file": "old.jpg", "cover": [{"x": 75, "y": 2, "w": 14, "h": 14}]}, "after": {"file": "new.jpg"}},
-    {"type": "contact", "title": "AC leaking?", "text": "Send us a photo."}
+    {"type": "before-after", "before": {"file": "old.jpg", "cover": [{"x": 75, "y": 2, "w": 14, "h": 14}]}, "after": {"file": "new.jpg"}}
   ],
-  "caption": "Old unit out, new unit in.\n\nCall or text (000) 000-0000."
+  "caption": "Old unit out, new unit in. The old one was leaking."
 }
 ```
 
@@ -88,7 +87,7 @@ Many people who need this kit have their hands full: on a ladder, under a sink, 
 | `text` | `title`; optional `text`, `background` |
 | `list` | `title`, `items` (1 to 5) |
 | `number` | `big` ("3 days"); optional `title`, `text`, `background` |
-| `contact` | optional `title`, `text`, `background`; the phone and name come from `brand.json` |
+| `contact` | optional `title`, `text`, `background`; the phone and name come from `brand.json`. Use it only if `phone` or `url` is there, or the build stops |
 
 A photo is `{"file": "name.jpg"}` with two optional fields:
 
