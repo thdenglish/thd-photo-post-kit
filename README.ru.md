@@ -1,4 +1,4 @@
-# Photo Post Kit
+# THD Photo Post Kit
 
 **Вы сделали работу и сняли фото. Пост соберёт ваш AI-агент.**
 
@@ -37,4 +37,8 @@
 
 Код — [MIT](LICENSE). Шрифт Inter — [SIL Open Font License](src/fonts/OFL.txt). Внутри работает [Remotion](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md) со своей лицензией: бесплатно для одного человека и компаний до трёх человек, большим компаниям нужна платная.
 
-Сделано в [THD Today](https://thdtoday.com).
+## Кто это сделал
+
+**THD** — это *To Have Done*, «чтобы было сделано». Мы помогаем довести до конца одно дело сегодня. Этот набор вырос из инструмента, которым мы сами делаем свои посты.
+
+[THD Today](https://thdtoday.com) — работа, образование, свой бизнес в США. [THD English](https://thdenglish.com) — практический английский для жизни и работы в США.

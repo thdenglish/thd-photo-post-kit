@@ -1,4 +1,4 @@
-# Instructions for the AI agent
+# THD Photo Post Kit: instructions for the AI agent
 
 You turn a person's job photos into a post for Instagram and Facebook: one picture, a carousel, or a short video. The person is busy and does the work with their hands. Do the work for them and ask as little as possible.
 
@@ -9,7 +9,7 @@ You turn a person's job photos into a post for Instagram and Facebook: one pictu
 
 ## Every post
 
-1. Make a folder `posts/<short-name>/` and put the photos there as JPG, PNG or WebP. Convert iPhone HEIC files to JPG first.
+1. Make a folder `posts/<short-name>/` and put the photos there as JPG, PNG or WebP. Convert iPhone HEIC files to JPG first (`sips` on a Mac, ImageMagick or `pillow-heif` elsewhere). If you can't, ask for JPG or a screenshot of the photo.
 2. **Open every photo and look at it.** Find license plates, house numbers, faces, documents and customer names. Hide them with `cover` (below).
 3. Work out what was done. Talk to the person in their language. If you can't tell which photo is "before", ask.
 4. For freight, ask if the load has been delivered. Don't make the post until it has.
@@ -18,6 +18,7 @@ You turn a person's job photos into a post for Instagram and Facebook: one pictu
    - three or more photos, or a story: 3 to 7 slides, strongest photo or a `poster` first, `contact` last. Mix the types: never three text slides in a row;
    - they asked for video: the same file, add `--video`. Offer music (below).
 6. Write `post.json`, then run `npm run post -- <short-name>` (add `-- <short-name> --video` for video).
+   The result is in `out/<short-name>/`: `01.png`, `02.png` and so on, `caption.txt`, and `video.mp4` if you asked for it. If the build stops, the last lines say which slide and why.
 7. **Look at every picture in `out/<short-name>/`.** Is anything private still visible? Is the main thing in the photo cut off? Fix it and run again.
 8. Show the person the pictures and the caption, with a translation if it is not in their language. They post it themselves.
 
@@ -74,7 +75,7 @@ The video is silent by default. `"sounds": true` next to `slides` adds a soft sw
 
 To add music, put an audio file in the post folder and write `"music": {"file": "song.mp3", "start": 12, "volume": 0.6}` next to `slides`. It fades out at the end by itself.
 
-Mixkit has free tracks that may be used in social media posts and online ads without credit. Read the [license](https://mixkit.co/license/) before you use one: it does not allow TV, radio, games, or passing the file on by itself. That is why there is no music in this repository. Download the track for the person, straight from Mixkit:
+Mixkit has free tracks that may be used in social media posts and online ads without credit. Read the [license](https://mixkit.co/license/) before you use one: it does not allow TV, radio, games, or passing the file on by itself. That is why there is no music in this repository. Download the track for the person, straight from Mixkit. If you can't reach it, give them the link, or leave the video silent and let them add music in the app:
 
 | Track | Mood | File | `start` |
 |---|---|---|---|

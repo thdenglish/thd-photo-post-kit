@@ -1,4 +1,4 @@
-# Photo Post Kit
+# THD Photo Post Kit
 
 **You did the job and took the photos. Your AI agent makes the post.**
 
@@ -46,4 +46,8 @@ The result is in `out/hvac`. The file format is in [AGENTS.md](AGENTS.md).
 
 The code is [MIT](LICENSE). The Inter font is under the [SIL Open Font License](src/fonts/OFL.txt). The kit uses [Remotion](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md), which has its own license: free for individuals and small companies, up to three people; larger companies need a paid one.
 
-Made by [THD Today](https://thdtoday.com).
+## Who made this
+
+**THD** stands for *To Have Done*. We build things that help people get one thing done today. This kit started as the tool we use for our own posts.
+
+[THD Today](https://thdtoday.com): work, education, and starting a business in the U.S. (mostly in Russian). [THD English](https://thdenglish.com): practical English for life and work in the U.S.
