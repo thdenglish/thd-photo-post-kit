@@ -22,7 +22,8 @@ const J=[["Hauled a load",["Strapped right.","Delivered clean."],["Picked up","D
 ["Replaced an AC or furnace",["Old unit out.","New unit in."],["Before","After"],"The old unit is out and the new one is in."],
 ["Repaired",["Fixed.","Cleaned up. Done."],["Before","After"],"Repaired, checked, and cleaned up.\nSee the difference for yourself."],
 ["Painted",["Fresh paint.","Clean lines."],["Before","After"],"Prepped, painted, and cleaned up.\nSee the difference for yourself."],
-["Cleaned up or hauled away",["All cleared.","All clean."],["Before","After"],"Hauled away and cleaned up.\nReady to use again."]];
+["Cleaned up or hauled away",["All cleared.","All clean."],["Before","After"],"Hauled away and cleaned up.\nReady to use again."],
+["Did nails or hair",["New look.","Same you."],["Before","After"],"New look, same you."]];
 const $=i=>document.getElementById(i),c=$('c'),x=c.getContext('2d'),im=[null,null],F=[[60,266,960,452],[60,734,960,452]];let hide=[];
 J.forEach((j,i)=>$('job').add(new Option(j[0],i)));
 const cap=()=>{$('cap').value=J[$('job').value][3]+"\n\n"+($('ph').value?"Call or text "+$('ph').value+".":"Call or text for a quote.")};
