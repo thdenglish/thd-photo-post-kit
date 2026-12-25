@@ -1,0 +1,87 @@
+{
+  "sounds": true,
+  "slides": [
+    {
+      "type": "poster",
+      "lines": [
+        "AC",
+        "leaking?",
+        "Turn it off."
+      ],
+      "accent": 1,
+      "background": {
+        "file": "brick.jpg"
+      }
+    },
+    {
+      "type": "photo",
+      "layout": "full",
+      "photo": {
+        "file": "old-unit.jpg"
+      },
+      "title": "This one was leaking."
+    },
+    {
+      "type": "photo",
+      "layout": "diagonal",
+      "photo": {
+        "file": "new-unit.jpg"
+      },
+      "title": "New unit in.",
+      "text": "Set and checked with the customer."
+    },
+    {
+      "type": "photo",
+      "layout": "circle",
+      "photo": {
+        "file": "new-unit.jpg"
+      },
+      "title": "Look at the fan first."
+    },
+    {
+      "type": "photos",
+      "title": "One week of work",
+      "photos": [
+        {
+          "file": "picked-up.jpg"
+        },
+        {
+          "file": "old-unit.jpg"
+        },
+        {
+          "file": "new-unit.jpg"
+        }
+      ]
+    },
+    {
+      "type": "dialog",
+      "title": "People ask us",
+      "lines": [
+        {
+          "who": "customer",
+          "text": "There is water under my AC. Is it bad?"
+        },
+        {
+          "who": "us",
+          "text": "It can be. Turn it off and send us a photo."
+        }
+      ]
+    },
+    {
+      "type": "number",
+      "big": "2 photos",
+      "title": "That is all we need to start."
+    },
+    {
+      "type": "text",
+      "title": "On the road since 5 a.m.",
+      "text": "Flatbed loads across California.",
+      "background": {
+        "file": "road.jpg"
+      }
+    },
+    {
+      "type": "contact"
+    }
+  ]
+}

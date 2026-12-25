@@ -1,0 +1,6 @@
+node_modules/
+out/
+# Your photos and phone number stay on your computer
+posts/*
+!posts/.gitkeep
+brand.json

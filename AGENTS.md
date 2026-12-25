@@ -1,0 +1,95 @@
+# Instructions for the AI agent
+
+You turn a person's job photos into a post for Instagram and Facebook: one picture, a carousel, or a short video. The person is busy and does the work with their hands. Do the work for them and ask as little as possible.
+
+## Setup, once
+
+1. You need Node.js 18 or newer. Run `npm ci`.
+2. Ask for the company name, what they do and where, and a phone number. Copy `brand.example.json` to `brand.json` and fill it in. If the posts are not in English, add `"call"`: the words above the phone number, such as `"Llame o escriba"`. Leave the colors as they are unless the person asks.
+
+## Every post
+
+1. Make a folder `posts/<short-name>/` and put the photos there as JPG, PNG or WebP. Convert iPhone HEIC files to JPG first.
+2. **Open every photo and look at it.** Find license plates, house numbers, faces, documents and customer names. Hide them with `cover` (below).
+3. Work out what was done. Talk to the person in their language. If you can't tell which photo is "before", ask.
+4. For freight, ask if the load has been delivered. Don't make the post until it has.
+5. Choose the shape:
+   - two photos: one `before-after` slide;
+   - three or more photos, or a story: 3 to 7 slides, strongest photo or a `poster` first, `contact` last. Mix the types: never three text slides in a row;
+   - they asked for video: the same file, add `--video`. Offer music (below).
+6. Write `post.json`, then run `npm run post -- <short-name>` (add `-- <short-name> --video` for video).
+7. **Look at every picture in `out/<short-name>/`.** Is anything private still visible? Is the main thing in the photo cut off? Fix it and run again.
+8. Show the person the pictures and the caption, with a translation if it is not in their language. They post it themselves.
+
+## Words
+
+- Ask once which language the customers read, and write in it. Spanish, Russian, Ukrainian and other Latin or Cyrillic languages with common letters work; look at the picture to check the letters. No answer means plain English. Short sentences, the way a local contractor talks.
+- Put the result first: "Old unit out. New unit in."
+- **Only say what the person told you or what the photo shows.** Never add a warranty, a license, years of experience, prices, deadlines, reviews or "no damage" on your own.
+- The caption goes in `caption`: what was done, one detail, how to reach them.
+
+## Never
+
+- Change the work in the photo: no repainting, no removing defects, no generated "after".
+- Post anything, or ask for passwords to accounts.
+- Commit photos, `brand.json` or `posts/`. Git ignores them; keep it that way.
+
+## post.json
+
+```json
+{
+  "slides": [
+    {"type": "photo", "photo": {"file": "new.jpg"}, "title": "Old unit out. New unit in.", "text": "The old one was leaking."},
+    {"type": "before-after", "before": {"file": "old.jpg", "cover": [{"x": 75, "y": 2, "w": 14, "h": 14}]}, "after": {"file": "new.jpg"}},
+    {"type": "contact", "title": "AC leaking?", "text": "Send us a photo."}
+  ],
+  "caption": "Old unit out, new unit in.\n\nCall or text (000) 000-0000."
+}
+```
+
+| `type` | Fields |
+|---|---|
+| `before-after` | `before`, `after`; optional `title`, `labels` (two words, "Before" and "After" by default) |
+| `photo` | `photo`; optional `title`, `text`, `layout`: `top` (default), `full`, `diagonal`, `circle` |
+| `photos` | `photos`: 2 to 4 photos of one job; optional `title` |
+| `poster` | `lines`: 1 to 4 lines of one to three words, very large; optional `accent` (which line is yellow, from 0), `background` |
+| `dialog` | `lines`: up to 4 of `{"who": "customer", "text": "…"}`, `"us"` answers; optional `title`. A real question customers ask, never an invented review |
+| `text` | `title`; optional `text`, `background` |
+| `list` | `title`, `items` (1 to 5) |
+| `number` | `big` ("3 days"); optional `title`, `text`, `background` |
+| `contact` | optional `title`, `text`, `background`; the phone and name come from `brand.json` |
+
+A photo is `{"file": "name.jpg"}` with two optional fields:
+
+- `focus`: which part stays visible when the photo is cropped, like `"50% 20%"` (left to right, top to bottom);
+- `cover`: rectangles to hide. `x`, `y` are the top left corner and `w`, `h` the size, all in percent of the original photo.
+
+`\n` in a title starts a new line. If the text is too long, the build stops and says which text to shorten. Shorten the text, don't change the code.
+
+`background` is a photo behind the words. The kit covers it with a layer of the brand color, so the words stay readable. Two come with the kit: copy `backgrounds/brick.jpg` or `backgrounds/road.jpg` into the post folder.
+
+## Music and sounds for the video
+
+The video is silent by default. `"sounds": true` next to `slides` adds a soft swish between slides and a tick for each list item. These sounds come with the kit and are free to use.
+
+To add music, put an audio file in the post folder and write `"music": {"file": "song.mp3", "start": 12, "volume": 0.6}` next to `slides`. It fades out at the end by itself.
+
+Mixkit has free tracks that may be used in social media posts and online ads without credit. Read the [license](https://mixkit.co/license/) before you use one: it does not allow TV, radio, games, or passing the file on by itself. That is why there is no music in this repository. Download the track for the person, straight from Mixkit:
+
+| Track | Mood | File | `start` |
+|---|---|---|---|
+| Curiosity, Diego Nava | upbeat, all-purpose | https://assets.mixkit.co/music/480/480.mp3 | 11.7 |
+| Midnight Funk, Michael Ramir C. | businesslike, rhythmic | https://assets.mixkit.co/music/1147/1147.mp3 | 16 |
+| Dreamy Jazz, Francisco Alvear | warm | https://assets.mixkit.co/music/645/645.mp3 | 2 |
+| Cherry on Top, Michael Ramir C. | energetic | https://assets.mixkit.co/music/983/983.mp3 | 0 |
+
+More: https://mixkit.co/free-stock-music/. Don't use popular songs from the internet.
+
+## Photos
+
+Use the person's own photos. For a background or a general topic ("clean your filter before summer") a free stock photo is fine. Never show a stock photo as their work.
+
+- https://unsplash.com ([license](https://unsplash.com/license)) and https://www.pexels.com ([license](https://www.pexels.com/license/)): free for business use, no credit needed. Skip Unsplash+ photos, they have other rules. Avoid recognizable people and brand logos.
+- Where the photos and sounds in this kit come from: [CREDITS.md](CREDITS.md).
+
+Working samples: `examples/flatbed`, `examples/hvac`, and every kind of slide in `examples/all-slides`. Try one: `npm run post -- hvac --video`.

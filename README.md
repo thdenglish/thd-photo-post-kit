@@ -1,0 +1,49 @@
+# Photo Post Kit
+
+**You did the job and took the photos. Your AI agent makes the post.**
+
+[Русский](README.ru.md)
+
+![Sample slides](examples/preview.jpg)
+
+For people who work with their hands: HVAC, repair, painting, hauling, cleaning. Give your agent the photos and one sentence about the job, in any language. You get a picture, a carousel or a short video, plus a caption. The post can be in English, Spanish, Russian and many other languages.
+
+## With an AI agent
+
+You need an agent that can run commands, such as Claude Code or Codex. Send it this:
+
+> Open https://github.com/thdenglish/photo-post-kit, read AGENTS.md and set it up. Then make a post from my photos. What I did: …
+
+It will ask for your company name and phone once.
+
+## Without an agent
+
+Download [before-after.html](before-after.html) and open it in a browser. Pick two photos, choose the job, save the picture. Your photos stay on your device. This page writes in English only.
+
+## By hand
+
+```
+npm ci
+npm run post -- hvac --video
+```
+
+The result is in `out/hvac`. The file format is in [AGENTS.md](AGENTS.md).
+
+## What's inside
+
+- Nine kinds of slides, for a post and for a vertical video.
+- Two background photos and two sounds, free to use: [CREDITS.md](CREDITS.md).
+- Links to free music and stock photos.
+
+## Good to know
+
+- The kit itself sends your photos nowhere. If you use an AI agent, the agent's own service sees what you give it.
+- The kit doesn't post for you. Check every picture and tap "Share" yourself.
+- The video is silent until you add music. Your agent will find links to free tracks in AGENTS.md.
+- The photos in the samples are drawings.
+
+## License
+
+The code is [MIT](LICENSE). The Inter font is under the [SIL Open Font License](src/fonts/OFL.txt). The kit uses [Remotion](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md), which has its own license: free for individuals and small companies, up to three people; larger companies need a paid one.
+
+Made by [THD Today](https://thdtoday.com).

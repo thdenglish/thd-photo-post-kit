@@ -1,0 +1,10 @@
+{
+  "sounds": true,
+  "slides": [
+    {"type": "photo", "photo": {"file": "new-unit.jpg"}, "title": "Old unit out. New unit in.", "text": "The old one was leaking."},
+    {"type": "before-after", "before": {"file": "old-unit.jpg", "cover": [{"x": 75, "y": 2, "w": 14, "h": 14}]}, "after": {"file": "new-unit.jpg"}},
+    {"type": "list", "title": "What we did", "items": ["Took out the old unit", "Set the new one", "Checked it with the customer"]},
+    {"type": "contact", "title": "AC leaking?", "text": "Send us a photo. We'll tell you what we see.", "background": {"file": "brick.jpg"}}
+  ],
+  "caption": "Old unit out, new unit in.\n\nThe old one was leaking. We took it out, set the new one, and checked it with the customer.\n\nCall or text (000) 000-0000."
+}
