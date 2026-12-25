@@ -29,7 +29,7 @@ You turn a person's job photos into a post for Instagram and Facebook: one pictu
 6. Choose the shape:
    - two photos: one `before-after` slide;
    - three or more photos, or a story: 3 to 7 slides, strongest photo or a `poster` first, `contact` last. Mix the types: never three text slides in a row;
-   - they asked for video: the same file, add `--video`, with music and sounds (below).
+   - they asked for video: the same file, add `--video`. Ask about music first (below).
 7. Write `post.json`, then run `npm run post -- <short-name>`. With a video: `npm run post -- <short-name> --video`.
    The result is in `out/<short-name>/`: `01.png`, `02.png` and so on, `caption.txt`, and `video.mp4` if you asked for it. If the build stops, the last lines say which slide and why.
 8. **Look at every picture in `out/<short-name>/`.** Is anything private still visible? Is the main thing in the photo cut off? Fix it and run again.
@@ -85,13 +85,21 @@ A photo is `{"file": "name.jpg"}` with two optional fields:
 
 ## Music and sounds for the video
 
-**Make the video with music, don't leave it silent.** Pick the track from the table that fits the job, tell the person its name, and offer to change or remove it. These tracks are allowed in social media posts and online ads, so there is no need to play it safe. Leave the video silent only if the person asks for that or you can't download the track.
+**Check with the person first. Music is their choice, not yours.** Ask once, in one message, and give three options:
+
+1. no music: they add it in the app when they post;
+2. a track from the library below: say the name and the mood, and give the link so they can listen;
+3. their own file, if they have the right to use it.
+
+No answer means no music. Remember the choice for next time.
 
 The kit adds nothing by itself: write both fields in `post.json`. `"sounds": true` next to `slides` adds a soft swish between slides and a tick for each list item. These sounds come with the kit and are free to use.
 
 To add music, put an audio file in the post folder, next to `post.json` and the photos (`posts/<short-name>/song.mp3`), and write `"music": {"file": "song.mp3", "start": 12, "volume": 0.6}` next to `slides`. It fades out at the end by itself.
 
-Mixkit has free tracks that may be used in social media posts and online ads without credit. Read the [license](https://mixkit.co/license/) before you use one: it does not allow TV, radio, games, or passing the file on by itself. That is why there is no music in this repository. Download the track for the person, straight from Mixkit. If you can't reach it, say so, give them the link, and let them add music in the app:
+### Music library
+
+These are links to free tracks on Mixkit, not files in this kit. When we checked on December 25, 2026, the [Mixkit license](https://mixkit.co/license/) allowed them in social media posts and online ads without credit, and did not allow TV, radio, games, or passing the file on by itself. Licenses change, so open the page before you use a track, and tell the person what it says: they publish the video, so the decision is theirs. If they say yes, download the track straight from Mixkit. If you can't, give them the link.
 
 | Track | Mood | File | `start` |
 |---|---|---|---|
