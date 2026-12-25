@@ -27,11 +27,11 @@ You turn a person's job photos into a post for Instagram and Facebook: one pictu
 
 1. Make a folder `posts/<short-name>/` and put the photos there as JPG, PNG or WebP. Convert iPhone HEIC files to JPG first (`sips` on a Mac, ImageMagick or `pillow-heif` elsewhere). If you can't, ask for JPG or a screenshot of the photo.
 2. **Open every photo and look at it.** Find license plates, trailer numbers, house numbers, faces, documents, customer names, and the shipping labels and barcodes on freight. Zoom in: small print can be read too. Hide them with `cover` (below).
-3. If they sent a video, take 2 to 4 clear frames from it and use them as photos: `npx remotion ffmpeg -ss 2 -i clip.mp4 -frames:v 1 frame.jpg` takes the frame at second 2. The kit does not play the clip itself.
+3. If they sent a video, take 2 to 4 clear frames from it and use them as photos: `npx remotion ffmpeg -ss 2 -i clip.mp4 -frames:v 1 frame.jpg` takes the frame at second 2. The kit does not play the clip itself. Screenshots: cut off the status bar, player buttons, names and messages before you use them (`focus` and `cover` help), and check that small text can still be read. Don't put two almost identical pictures side by side.
 4. Work out what was done. Talk to the person in their language. If you can't tell which photo is "before", show them as separate photos and don't call them before and after.
 5. Choose the shape:
    - two photos: one `before-after` slide;
-   - three or more photos, or a story: 3 to 7 slides, strongest photo or a `poster` first, `contact` last if you have a phone or a website. Mix the types: never three text slides in a row;
+   - three or more photos, or a story: 3 to 7 slides, strongest photo or a `poster` first, `contact` last if you have a phone or a website. Mix the types: never three text slides in a row. A slide with words only looks empty: give it a `background`, or use `poster` or a photo with a short title;
    - they asked for video: the same file, add `--video`. It comes out without music.
 6. Write `post.json`, then run `npm run post -- <short-name>`. With a video: `npm run post -- <short-name> --video`.
    The result is in `out/<short-name>/`: `01.png`, `02.png` and so on, `caption.txt`, and `video.mp4` if you asked for it. If the build stops, the last lines say which slide and why.

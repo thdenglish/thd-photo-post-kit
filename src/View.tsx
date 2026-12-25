@@ -125,8 +125,8 @@ export const View: React.FC<{slide: Slide; brand: Brand; height: number; t: numb
       }
       case 'text': {
         const at = (y: number) => {
-          const head = title(s.title, y, {max: 120, rows: 4, height: 560});
-          return {head, text: s.text ? words(s.text, head.end + 40, {max: tall ? 64 : 56, min: 38, height: room - TOP - 60 - (head.end - y) - 40, at: 0.4}) : null};
+          const head = title(s.title, y, {max: 168, rows: 4, height: 600});
+          return {head, text: s.text ? words(s.text, head.end + 40, {max: tall ? 74 : 68, min: 38, height: room - TOP - 60 - (head.end - y) - 40, at: 0.4}) : null};
         };
         // A tall video would leave half of the screen empty, so there the words stand in the middle
         const first = at(TOP + 60), end = (first.text ?? first.head).end, {head, text} = tall ? at(TOP + 60 + Math.max(0, (room - end) / 2 - 30)) : first;
@@ -156,8 +156,8 @@ export const View: React.FC<{slide: Slide; brand: Brand; height: number; t: numb
         return <>{big.node}{s.title ? head.node : null}{s.text ? words(s.text, head.end + 28, {max: 52, min: 36, height: room - head.end - 28, at: 0.5}).node : null}</>;
       }
       case 'contact': {
-        const head = title(s.title ?? 'Need a hand?', TOP + 60, {max: 130, rows: 3, height: 480});
-        const text = s.text ? words(s.text, head.end + 36, {max: 54, min: 36, height: 300, at: 0.3}) : head;
+        const head = title(s.title ?? 'Need a hand?', TOP + (tall ? 110 : 60), {max: 168, rows: 3, height: 480});
+        const text = s.text ? words(s.text, head.end + 36, {max: 64, min: 36, height: Math.min(300, END - 520 - head.end - 36), at: 0.3}) : head;
         const rows = [brand.phone && `${call}\n${brand.phone}`, brand.url].filter(Boolean) as string[];
         const phone = rows.length ? words(rows.join('\n'), END - 470, {max: 78, min: 36, height: 300, rows: rows.join('\n').split('\n').length, weight: 800, line: 1.2, color: accent, at: 0.5}) : null;
         if (phone && text.end > END - 480) throw new Error('too much text above the phone number, make it shorter');
