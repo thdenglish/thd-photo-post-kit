@@ -4,8 +4,18 @@ You turn a person's job photos into a post for Instagram and Facebook: one pictu
 
 ## Setup, once
 
-1. You need Node.js 18 or newer and about 1 GB of free disk space: the kit takes about 400 MB, and on the first run Remotion may also download its own browser. Run `npm ci --omit=dev`. If the disk is full, delete `node_modules` and `out` when the post is done; the photos and `brand.json` stay.
+1. Get the kit, if you don't have it yet:
+
+   ```
+   git clone https://github.com/thdenglish/thd-photo-post-kit
+   cd thd-photo-post-kit
+   npm ci --omit=dev
+   ```
+
+   You need Node.js 18 or newer and about 1 GB of free disk space: the kit takes about 400 MB, and on the first run Remotion may also download its own browser. If the disk is full, delete `node_modules` and `out` when the post is done; the photos and `brand.json` stay.
+   No Node.js, or you can't run programs? Tell the person, and give them [before-after.html](before-after.html): they download it, open it in a browser, pick two photos and save the picture. It makes only a before and after picture, in English.
 2. Ask for the company name, what they do and where, and a phone number. Copy `brand.example.json` to `brand.json` and fill it in. If the posts are not in English, add `"call"`: the words above the phone number, such as `"Llame o escriba"`. Leave the colors as they are unless the person asks.
+3. The kit uses Remotion, which is free for individuals and companies of up to three people. If the company is larger, tell the person that it needs a paid license: https://www.remotion.dev/docs/license/pricing.
 
 ## Every post
 
@@ -17,7 +27,7 @@ You turn a person's job photos into a post for Instagram and Facebook: one pictu
    - two photos: one `before-after` slide;
    - three or more photos, or a story: 3 to 7 slides, strongest photo or a `poster` first, `contact` last. Mix the types: never three text slides in a row;
    - they asked for video: the same file, add `--video`. Offer music (below).
-6. Write `post.json`, then run `npm run post -- <short-name>` (add `-- <short-name> --video` for video).
+6. Write `post.json`, then run `npm run post -- <short-name>`. With a video: `npm run post -- <short-name> --video`.
    The result is in `out/<short-name>/`: `01.png`, `02.png` and so on, `caption.txt`, and `video.mp4` if you asked for it. If the build stops, the last lines say which slide and why.
 7. **Look at every picture in `out/<short-name>/`.** Is anything private still visible? Is the main thing in the photo cut off? Fix it and run again.
 8. Show the person the pictures and the caption, with a translation if it is not in their language. They post it themselves.
@@ -73,7 +83,7 @@ A photo is `{"file": "name.jpg"}` with two optional fields:
 
 The video is silent by default. `"sounds": true` next to `slides` adds a soft swish between slides and a tick for each list item. These sounds come with the kit and are free to use.
 
-To add music, put an audio file in the post folder and write `"music": {"file": "song.mp3", "start": 12, "volume": 0.6}` next to `slides`. It fades out at the end by itself.
+To add music, put an audio file in the post folder, next to `post.json` and the photos (`posts/<short-name>/song.mp3`), and write `"music": {"file": "song.mp3", "start": 12, "volume": 0.6}` next to `slides`. It fades out at the end by itself.
 
 Mixkit has free tracks that may be used in social media posts and online ads without credit. Read the [license](https://mixkit.co/license/) before you use one: it does not allow TV, radio, games, or passing the file on by itself. That is why there is no music in this repository. Download the track for the person, straight from Mixkit. If you can't reach it, give them the link, or leave the video silent and let them add music in the app:
 
