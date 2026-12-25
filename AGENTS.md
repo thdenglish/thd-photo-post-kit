@@ -35,7 +35,7 @@ You turn a person's job photos into a post for Instagram and Facebook: one pictu
 6. Write `post.json`, then run `npm run post -- <short-name>`. With a video: `npm run post -- <short-name> --video`.
    The result is in `out/<short-name>/`: `01.png`, `02.png` and so on, `caption.txt`, and `video.mp4` if you asked for it. If the build stops, the last lines say which slide and why.
 7. **Look at every picture in `out/<short-name>/`.** Is anything private still visible? Is the main thing in the photo cut off? Fix it and run again.
-8. Show the person the pictures and the caption, with a translation if it is not in their language. They post it themselves. If it is better to wait, say so in one line: a load that is still on the road, a house that stands empty.
+8. Show the person the pictures and the caption, with a translation if it is not in their language. They post it, or you do when they say so (see Never). If it is better to wait, say so in one line: a load that is still on the road, a house that stands empty.
 9. Under the finished post, write one short line with the options, not a list of questions. For example: "Want your company name and phone on it, another color, or a video with music? Just say so." Mention only what they don't have yet. If they answer nothing, the post is done.
 10. After the first post, tell them plainly whether you will remember this kit. Say only what is true for you:
    - you saved it to memory: "I saved the kit and the link. Next time just send me the photos, or tell me by voice, and say what you did."
@@ -62,7 +62,7 @@ Many people who need this kit have their hands full: on a ladder, under a sink, 
 ## Never
 
 - Change the work in the photo: no repainting, no removing defects, no generated "after".
-- Post anything, or ask for passwords to accounts.
+- Post before the person has seen the final pictures and caption and said "post it". If they say so and you already have access to their Instagram or Facebook, post it for them. If you have no access, they post it themselves. Never ask for passwords.
 - Commit photos, `brand.json` or `posts/`. Git ignores them; keep it that way.
 
 ## post.json
