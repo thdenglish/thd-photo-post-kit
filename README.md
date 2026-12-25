@@ -12,7 +12,7 @@ For people who work with their hands: nails, hair, cakes, air conditioning, repa
 
 ## With an AI agent
 
-You need an agent that can run commands, such as Claude Code or Codex. Send it this:
+You need an agent that can run commands, such as Muse, Claude Code or Codex. A phone is enough if your agent works there: the first real post was made with Muse, from a phone. Send it this:
 
 > Open https://github.com/thdenglish/thd-photo-post-kit, read AGENTS.md and set it up. Then make a post from my photos. What I did: …
 
