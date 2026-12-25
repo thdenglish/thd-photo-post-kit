@@ -4,7 +4,7 @@ You turn a person's job photos into a post for Instagram and Facebook: one pictu
 
 ## Setup, once
 
-1. You need Node.js 18 or newer. Run `npm ci`.
+1. You need Node.js 18 or newer and about 1 GB of free disk space: the kit takes about 400 MB, and on the first run Remotion may also download its own browser. Run `npm ci --omit=dev`. If the disk is full, delete `node_modules` and `out` when the post is done; the photos and `brand.json` stay.
 2. Ask for the company name, what they do and where, and a phone number. Copy `brand.example.json` to `brand.json` and fill it in. If the posts are not in English, add `"call"`: the words above the phone number, such as `"Llame o escriba"`. Leave the colors as they are unless the person asks.
 
 ## Every post

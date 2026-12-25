@@ -23,7 +23,7 @@ Download [before-after.html](before-after.html) and open it in a browser. Pick t
 ## By hand
 
 ```
-npm ci
+npm ci --omit=dev
 npm run post -- hvac --video
 ```
 
